@@ -125,7 +125,7 @@ const highlights = [
    '15 tests','3 question types']
 ];
 const skillGroups=Array.from(document.querySelectorAll('#skills dt'),dt=>({
-  key:dt.key, title:dt.innerHTML, items:dt.nextElementSibling.textContent
+  key:dt.dataset.key || dt.textContent.trim(), title:dt.innerHTML, items:dt.nextElementSibling.textContent
 }));
 document.getElementById('rvc').innerHTML=`
 <header class="profile">
