@@ -2,52 +2,180 @@
 const GH='https://github.com/yasmeen-086',LIVE='https://pregnancy-predictor-835v.vercel.app';
 const RESUME_URL='/Yasmeen_Resume.pdf';
 const P=[
-{n:1,big:1,cat:'Applied data science · multimodal ML · healthcare AI',t:'Multimodal Pregnancy Risk Prediction Platform',role:'Research intern and project developer',stack:['Python','TensorFlow','ResNet-18','Gradient Boosting','React','Flask'],
- sum:'Combines maternal clinical records with fetal brain ultrasound images for binary high-risk pregnancy classification.',
+{n:1,big:1,cat:'Applied data science · multimodal ML · healthcare AI',t:'Multimodal Pregnancy Risk Prediction Platform',role:'Research intern and project developer',stack:['Python','PyTorch','ResNet-18','Gradient Boosting','React','Flask'],
+ sum:'I built separate classifiers for fetal brain ultrasound images and maternal health records, then tested how their outputs could be combined.',
  mets:[['92.3%','image accuracy'],['0.963','image AUC'],['99.0%','tabular accuracy'],['0.9996','tabular AUC']],
- note:'Metrics are per-branch, from 5-fold cross-validation (image recall 97.7%; 1,205 clinical records). They are not the fused model’s score. This is a research prototype with no clinical validation.',
+ note:'Five-fold cross-validation on separate datasets. The ultrasound model reached 97.7% recall. These are research results without clinical validation.',
  flow:'<div class="col"><i>Ultrasound images</i><i>Clinical records (1,205)</i></div><em>→</em><div class="col"><i>ResNet-18 embeddings</i><i>Gradient Boosting probability</i></div><em>→</em><i>Late fusion</i><em>→</em><i>High-risk / not</i>',
- cs:[['Problem','Flag high-risk pregnancies earlier by using clinical data and imaging together.'],['Data and modalities','Maternal clinical records (tabular) and fetal brain ultrasound images.'],['Preprocessing','Cleaning and encoding of clinical features; augmentation and SMOTE for class imbalance.'],['Architecture and fusion','A ResNet-18 image branch and a Gradient Boosting tabular branch, combined by late fusion of image embeddings and tabular probabilities.'],['Evaluation','5-fold cross-validation on each branch, reporting accuracy, AUC and recall.'],['Results','Image branch: 92.3% accuracy, 0.963 AUC, 97.7% recall. Tabular branch: 99.0% accuracy, 0.9996 AUC. Fused-model results: to be added.'],['Data-leakage prevention','Splits are made at the base-image level so augmented copies of one image never land in both train and test.'],['Challenges and limits','Small dataset, strong tabular scores that need external validation, and no clinical or real-world diagnostic evidence.'],['Application','A web app demonstrates the prediction workflow. Repository link to be added.']],
+ cs:[
+  [
+    "Research question",
+    "How well can each data source classify pregnancy risk, and what can a fusion experiment tell us when the datasets come from different populations?"
+  ],
+  [
+    "Two models",
+    "I trained a ResNet-18 on fetal brain ultrasound images and used gradient boosting on 1,205 clinical records. I cleaned and encoded clinical features and used SMOTE to address class imbalance."
+  ],
+  [
+    "Preventing leakage",
+    "Augmented copies of a scan can make test performance look better than it is. I grouped each original image with its variants so they stayed on the same side of the train/test split."
+  ],
+  [
+    "Branch results",
+    "Across five folds, image accuracy averaged 92.3% with 0.963 ROC AUC. The clinical model averaged 99.0% accuracy with 0.9996 ROC AUC. The two datasets represent different populations."
+  ],
+  [
+    "Fusion experiment",
+    "I joined 128 image features with two clinical class probabilities. The notebook reports 98.8% accuracy and 0.999 ROC AUC on randomly paired examples. This setup cannot show whether adding a scan improves prediction for the same patient."
+  ],
+  [
+    "What comes next",
+    "The web demo illustrates the workflow. Assessing clinical value would require matched scans and records, followed by independent validation."
+  ]
+] ,
  links:[['Live application',LIVE],['GitHub repository',GH+'/Multimodal-Pregnancy-Risk-Prediction-System']]},
 {n:2,big:1,cat:'Data science · analytics · business intelligence',t:'PayPulse: Incentive Compensation Analytics Platform',stack:['Python','SQL','FastAPI','Streamlit'],
- sum:'Replaces a manual spreadsheet payout process with a SQL-backed platform over 1,800+ records, covering KPI analysis, anomaly detection and reporting dashboards.',
- mets:[['1,800+','records processed']],note:'No savings, adoption or accuracy figures are claimed. Add real findings and screenshots when ready.',
- flow:'<i>Spreadsheet data</i><em>→</em><i>SQL + Python processing</i><em>→</em><i>KPIs + anomaly checks</i><em>→</em><i>FastAPI</i><em>→</em><i>Streamlit dashboards</i>',
- cs:[['Problem and objectives','Incentive payouts were calculated by hand in spreadsheets. The goal was a repeatable, checkable process with clear reporting.'],['Data and preprocessing','1,800+ structured records, cleaned and loaded into SQL.'],['Methodology','SQL and Python workflows for KPI calculation, trend analysis and anomaly detection.'],['KPIs and anomalies','Compensation KPIs and outlier flags. Exact definitions to be added from the code.'],['Architecture','FastAPI backend with a Streamlit interface.'],['Key findings','Not yet added, to be filled only with verified results.'],['Limits and next steps','Illustrative visuals only until real outputs are added.'],['Links','Repository linked below. Demo link to be added.']],links:[['GitHub repository',GH+'/pay-pulse']]},
-{n:3,big:1,cat:'Generative AI · LLM evaluation · applied AI',t:'Agentic RAG Evaluation Framework',stack:['Python','LangChain','LLMs','RAG'],
- sum:'An automated framework for evaluating retrieval-augmented generation pipelines on retrieval relevance, answer faithfulness and overall response quality using structured benchmarks.',
- mets:[],note:'No benchmark scores or dataset sizes are claimed. Add example results from the code when ready.',
- flow:'<i>Question</i><em>→</em><i>Retriever</i><em>→</em><i>LLM answer</i><em>→</em><i>Relevance · faithfulness · quality checks</i><em>→</em><i>Failure analysis</i>',
- cs:[['Evaluation problem','RAG answers can look fluent while retrieving the wrong context or drifting from it. This framework measures that.'],['Architecture','A LangChain-based pipeline that runs retrieval and generation, then scores the output.'],['Evaluation dimensions','Retrieval relevance, answer faithfulness and response quality.'],['Implementation','Python and LangChain, with prompt engineering to improve answer quality and workflow reliability.'],['Example results','To be added from real runs.'],['Limits','LLM-based judging has its own bias. Scope and metrics to be documented from the repository.'],['Link','See the GitHub repository below.']],links:[['GitHub repository',GH+'/Agentic-RAG-Evaluation']]},
+ sum:'I built a dashboard that lets an analyst compare sales targets with actuals and investigate unusual incentive payments across five regions.',
+ mets:[['50','simulated agents'],['95.2%','average target attainment'],['6','payouts flagged']],note:'The dashboard uses 12 months of synthetic sales and payout data.',
+ flow:'<i>Synthetic sales data</i><em>→</em><i>SQL + Python processing</i><em>→</em><i>KPIs + anomaly checks</i><em>→</em><i>FastAPI</i><em>→</em><i>Streamlit dashboards</i>',
+ cs:[
+  [
+    "The question",
+    "Which payments deserve a closer look? A high payout might reflect a strong sales month or an unusual change in one agent’s compensation."
+  ],
+  [
+    "Building the dataset",
+    "I used Python to generate a year of sales data for 50 agents. SQLite connects their targets, actual sales, payouts and regions across 1,800+ records."
+  ],
+  [
+    "Choosing a baseline",
+    "I compared each payment with that agent’s own payout history. A z-score shows how far a payment sits from the mean, while a median comparison gives a second reference point."
+  ],
+  [
+    "One flagged payment",
+    "In December, agent 45 reached 125.8% of target but received 4.1 times their median payout. The payment was 3.21 standard deviations above their mean. It was one of six flags for review."
+  ],
+  [
+    "Analyst workflow",
+    "The Streamlit dashboard shows monthly trends and regional comparisons alongside the alerts. FastAPI exposes the same summaries and flagged records for other applications."
+  ],
+  [
+    "Interpretation",
+    "Average target attainment was 95.2% across the simulated dataset. Each alert identifies an unusual payment for investigation, without establishing a payout error."
+  ]
+],links:[['GitHub repository',GH+'/pay-pulse']]},
+{n:3,big:1,cat:'Generative AI · LLM evaluation · applied AI',t:'Agentic RAG Evaluation Framework',stack:['Python','scikit-learn','TF-IDF','ROUGE-L'],
+ sum:'I built a question-answering system for AI policy documents and a test suite that checks when to quote one source, compare several or decline to answer.',
+ mets:[['4','policy documents'],['15','test questions'],['3','query types']],
+ flow:'<i>Question</i><em>→</em><i>TF-IDF retrieval</i><em>→</em><i>Query routing</i><em>→</em><i>Answer or abstain</i><em>→</em><i>Evaluation</i>',
+ cs:[
+  [
+    "What can go wrong",
+    "A fluent answer can hide a retrieval mistake. I separated the decision about which sources to use from the evaluation of the final answer."
+  ],
+  [
+    "Retrieval design",
+    "I split the four documents into 400-token passages with 80 tokens of overlap. TF-IDF scores make it possible to inspect which words and phrases influenced retrieval."
+  ],
+  [
+    "Three routes",
+    "The router combines wording with retrieval scores. A factual question can use one source, a comparison calls for synthesis, and a stock price question falls outside the collection."
+  ],
+  [
+    "A difficult example",
+    "Two versions of a policy give different maximum fines. The generator is prompted to flag the disagreement. A keyword match alone could reward an answer that silently picked one figure."
+  ],
+  [
+    "Benchmark",
+    "Five questions per route test routing accuracy, coverage of expected sources, keyword overlap and ROUGE-L. A separate check catches answers to out-of-scope questions."
+  ],
+  [
+    "Failure analysis",
+    "When one passage covers both sides of a comparison, the router can treat it as a simple lookup. Reviewing the route alongside the retrieved text helps isolate the error before changing the generation prompt."
+  ]
+],links:[['GitHub repository',GH+'/Agentic-RAG-Evaluation']]},
 {n:4,cat:'Computer vision · classical ML',t:'SafeSight: Helmet Detection Using HOG and SVM',stack:['Python','OpenCV','HOG','scikit-learn','SVM','Streamlit'],
- sum:'Detects people with OpenCV’s HOG descriptor and a pretrained SVM, crops the head region, then classifies helmet or no helmet with HOG features and an SVM. Deliberately not YOLO. Streamlit app supports video upload, webcam and HOG visualization.',
+ sum:'Detects people with OpenCV’s HOG descriptor and a pretrained SVM, crops the head region, then classifies helmet or no helmet with HOG features and an SVM. Streamlit app supports video upload, webcam and HOG visualization.',
  mets:[['90.0%','test accuracy'],['0.9640','ROC-AUC'],['89.4% ± 0.3','5-fold CV accuracy']],note:'Limits: person detection can miss or mislocate, and webcam output can flicker.',links:[['GitHub repository',GH+'/Helmet-detection-system']]},
 {n:5,cat:'Research · brain-computer interfaces',t:'EEG-Based Visual Imagery Reconstruction',stack:['Python','EEG','Machine learning'],
- sum:'A research exploration of how EEG signals relate to perceived or imagined visual objects, using EEG-to-image decoding resources such as THINGS-EEG. Status: in progress. No reconstruction results are claimed. Preprocessing and model details to be added.',links:[['GitHub repository',GH+'/EEG-image-reconstruction']]},
+ sum:'Ongoing research into how EEG signals relate to perceived and imagined objects, using resources such as THINGS-EEG.',links:[['GitHub repository',GH+'/EEG-image-reconstruction']]},
 {n:6,cat:'Deep learning · computer vision',t:'Emotion Detection',stack:['Python','CNN','FER-2013'],
- sum:'Facial emotion classification with a convolutional neural network trained on FER-2013. Accuracy and interface details to be added. No real-world robustness is claimed.',links:[['GitHub repository',GH+'/Emotion-Detection']]}
+ sum:'Facial emotion classification with a convolutional neural network trained on FER-2013.',links:[['GitHub repository',GH+'/Emotion-Detection']]}
 ];
 const ex=document.getElementById('projects');
-ex.innerHTML=P.map(p=>`<article class="proj ${p.big?'big':''}"><div class="pn" aria-hidden="true">${p.n}</div><div class="body"><p class="mono">${p.cat}</p><h3 style="font-size:${p.big?'clamp(26px,4vw,42px)':'24px'}">${p.t}</h3>${p.role?`<p class="mono">${p.role}</p>`:''}<p class="lead" style="font-size:${p.big?20:17}px">${p.sum}</p><div class="tags">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>${p.mets&&p.mets.length?`<div class="mets">${p.mets.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div>`:''}${p.note?`<p class="note">${p.note}</p>`:''}${p.flow?`<div class="flow" role="img" aria-label="Pipeline diagram">${p.flow}</div>`:''}${p.cs?`<details><summary>Read the case study</summary><div class="cs">${p.cs.map(c=>`<div><h4>${c[0]}</h4><p>${c[1]}</p></div>`).join('')}</div></details>`:''}${p.links?`<div class="links">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div>`:''}</div></article>`).join('')+
+ex.innerHTML=P.map(p=>`<article class="proj ${p.big?'big':''}"><div class="pn" aria-hidden="true">${p.n}</div><div class="body"><p class="mono">${p.cat}</p><h3 style="font-size:${p.big?'clamp(26px,4vw,42px)':'24px'}">${p.t}</h3>${p.role?`<p class="mono">${p.role}</p>`:''}<p class="lead" style="font-size:${p.big?20:17}px">${p.sum}</p><div class="tags">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>${p.mets&&p.mets.length?`<div class="mets">${p.mets.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div>`:''}${p.note?`<p class="note">${p.note}</p>`:''}${p.flow?`<div class="flow" role="img" aria-label="Pipeline diagram">${p.flow}</div>`:''}${caseStudy(p)}${p.links?`<div class="links">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div>`:''}</div></article>`).join('')+
 `<article class="proj"><div class="body"><p class="mono">More projects</p><h3>Also on GitHub</h3><div class="tags chips" style="gap:12px">${[['Netflix analysis','Netflix-analysis'],['Product review scraper with LLM sentiment analysis','Product-Review-Scraper-with-LLM-Sentiment-Analysis'],['Churn prediction','Churn-Prediction'],['SHL recommender','SHL-Recommender'],['Obstacle-avoidance robot (ROS 2)','Autonomous-Obstacle-Avoidance-Robot-using-ROS2-'],['Self-pruning neural network','The-Self-Pruning-Neural-Network']].map(o=>`<a href="${GH}/${o[1]}" target="_blank" rel="noopener">${o[0]}</a>`).join('')}</div></div></article>`;
 
-// Recruiter view
-document.getElementById('rvc').innerHTML=`<h1>Yasmeen</h1><p class="mono">Data science and AI/ML student · Patiala, Punjab · <a href="mailto:yasmeenn00786@gmail.com">yasmeenn00786@gmail.com</a></p>
-<p><a href="${GH}">GitHub</a> · <a href="https://www.linkedin.com/in/yasmeen-khan-930200343">LinkedIn</a> · <a href="${LIVE}">Live app</a> · <a class="resume-l" href="#">Resume</a></p>
-<h2>Summary</h2><p>Robotics &amp; AI undergraduate with hands-on experience in machine learning, deep learning, LLM and RAG applications. Strong in Python, SQL, model evaluation and building working applications.</p>
-<h2>Education</h2><p><b>B.E. Robotics &amp; Artificial Intelligence</b>, Thapar Institute of Engineering and Technology · CGPA 8.28/10 · Aug 2023 – present</p>
-<h2>Research experience</h2><p><b>Research Intern</b>, Thapar Institute (Jun 2026 – present): multimodal pregnancy risk prediction using 1,205 clinical records and ultrasound images; leakage-safe splitting; web application. Paper accepted at the 2026 International Conference for Women in Computing.</p>
-<h2>Top projects</h2>${P.slice(0,3).map(p=>`<div class="rp"><b>${p.n}. ${p.t}</b><br>${p.sum}<br>${p.mets.length?`<span class="mono">${p.mets.map(m=>m[0]+' '+m[1]).join(' · ')}</span>`:''}</div>`).join('')}
-<h2>Skills</h2><p>Python, SQL, Pandas, NumPy, EDA, statistics, scikit-learn-style ML (Random Forest, Gradient Boosting, SVM), TensorFlow, ResNet-18, OpenCV, LangChain, RAG evaluation, FastAPI, Flask, React, Streamlit, Git, MySQL. Robotics: ROS 2, autonomous navigation, LiDAR, SLAM, Gazebo, RViz. CAD: AutoCAD, SolidWorks, Creo.</p>
-<h2>Achievements</h2><p>GSSoC 2026 Open Source Contributor · Deloitte Australia Data Analytics simulation (Forage) · Merit Scholarship ×3</p>
-<h2>Other projects</h2><p>${P.slice(3).map(p=>p.n+'. '+p.t).join(' · ')}</p>`;
+function caseStudy(p) {
+  if (!p.cs) return '';
+  return `<details><summary>Read the case study</summary><div class="cs">
+    ${p.cs.map(([heading,copy])=>`<div><h4>${heading}</h4><p>${copy}</p></div>`).join('')}
+  </div></details>`;
+}
+
+const highlights = [
+  ['Multimodal pregnancy risk prediction','Research intern · Thapar Institute · June 2026 – present',
+   'I trained separate models on 1,205 clinical records and fetal ultrasound images, kept related scans together during evaluation and built a web demo.',
+   '92.3%', 'image accuracy · 5-fold CV'],
+  ['PayPulse','Incentive compensation analytics',
+   'I used SQL and Python to compare payouts against each agent’s history. One December payment reached 4.1 times the agent’s median.',
+   '6 flags','50 simulated agents'],
+  ['Agentic RAG evaluation','Retrieval and language models',
+   'I tested whether a policy assistant could distinguish a factual lookup from a comparison and decline questions outside its four source documents.',
+   '15 tests','3 question types']
+];
+const skillGroups=Array.from(document.querySelectorAll('#skills dt'),dt=>({
+  key:dt.key, title:dt.innerHTML, items:dt.nextElementSibling.textContent
+}));
+document.getElementById('rvc').innerHTML=`
+<header class="profile">
+  <div>
+    <div class="eyebrow">Data science &amp; machine learning</div>
+    <h1>Yasmeen</h1>
+    <p>Robotics &amp; AI undergraduate in Patiala, Punjab. I build and evaluate models for medical imaging, sales analytics and document search.</p>
+    <div class="contact-row">
+      <a class="download" href="${RESUME_URL}" download>Download résumé ↓</a>
+      <a href="mailto:yasmeenn00786@gmail.com">yasmeenn00786@gmail.com</a>
+      <a href="${GH}">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/yasmeen-khan-930200343">LinkedIn ↗</a>
+    </div>
+  </div>
+  <aside><div class="eyebrow">Education</div>
+    <h3>B.E. Robotics &amp; Artificial Intelligence</h3>
+    Thapar Institute of Engineering and Technology
+    <p>Aug 2023 – present</p><strong>8.28 / 10 CGPA</strong> · 3 merit scholarships
+  </aside>
+</header>
+<h2>Research &amp; selected projects</h2>
+${highlights.map(([title,context,copy,value,unit],i)=>{
+  const p=P[i];
+  return `<article class="entry">
+    <span class="index">0${i+1}</span>
+    <div><h3>${title}</h3><div class="context">${context}</div><p>${copy}</p>
+    <div class="tech">${p.stack.join(' · ')}</div></div>
+    <div class="result"><b>${value}</b>${unit}<a href="${p.links.find(l=>l[1].startsWith(GH))[1]}" target="_blank" rel="noopener">View code ↗</a></div>
+    ${caseStudy(p)}
+  </article>`;
+}).join('')}
+<div class="background">
+  <div><h2>Technical skills</h2>
+    ${skillGroups.map(({title,items})=>`<p><strong>${title}</strong>${items}</p>`).join('')}
+  </div>
+  <div><h2>Recognition &amp; activities</h2>
+    <p><strong>Paper accepted</strong>2026 International Conference for Women in Computing</p>
+    <p><strong>Open source contributor</strong>GirlScript Summer of Code 2026</p>
+    <p><strong>Data analytics job simulation</strong>Deloitte Australia via Forage · Tableau and Excel</p>
+  </div>
+</div>
+<h2>More projects</h2>
+<div class="more-work">${P.slice(3).map(p=>`<a href="${p.links[0][1]}">${p.t} ↗</a>`).join('')}</div>`;
 
 // Resume links
 document.querySelectorAll('.resume-l,#resume').forEach(a=>{if(RESUME_URL){a.href=RESUME_URL;a.target='_blank'}else if(a.id==='resume'||a.classList.contains('resume-l')){a.style.display='none'}});
 
 // Toggle
 const rv=document.getElementById('rv');
-rv.onclick=()=>{const on=document.body.classList.toggle('rv');rv.setAttribute('aria-pressed',on);rv.textContent=on?'Full portfolio':'Recruiter view';const t=on?document.getElementById('recruiter'):document.getElementById('portfolio');t.classList.remove('fade');void t.offsetWidth;t.classList.add('fade');scrollTo(0,0);if(!on)setTimeout(init,50)};
+rv.onclick=()=>{const on=document.body.classList.toggle('rv');rv.setAttribute('aria-pressed',on);rv.textContent=on?'Full portfolio':'Recruiter view';const t=on?document.getElementById('recruiter'):document.getElementById('portfolio');t.classList.remove('fade');void t.offsetWidth;t.classList.add('fade');scrollTo({top:0,behavior:"instant"});if(!on&&location.hash==="#recruiter")history.replaceState(null,"",location.pathname+location.search);if(!on)setTimeout(init,50)};
 
 // Progress + active nav
 const prog=document.getElementById('prog'),links=[...document.querySelectorAll('nav .nl')];
@@ -94,11 +222,54 @@ if(rm)bc.style.display='none';else rl();
 addEventListener('click',e=>{const ps=[];for(let i=B.length-1;i>=0;i--){const b=B[i];if(!b.burst&&Math.hypot(b.x-e.clientX,b.y-e.clientY)<b.r+10){B.splice(i,1);B.push(nb(null,bh+50));for(let k=0;k<6;k++)B.push(nb(b.x,b.y,1))}}
  if(!rm)for(let k=0;k<7;k++)B.push(nb(e.clientX,e.clientY,1));
  const t=e.target.closest&&e.target.closest('.btn,nav.top button');if(t){const r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;t.appendChild(sp);setTimeout(()=>sp.remove(),600)}});
-// cursor bubble
-const cu=document.getElementById('cur');let tx=0,ty=0,px=0,py=0,lab='';
-addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;bm.x=tx;bm.y=ty;const t=e.target.closest?e.target.closest('a,button,summary,#dots'):null;const l=!t?'':t.id==='dots'?'CLICK · HOLD':'OPEN';if(l!==lab){lab=l;cu.textContent=l;cu.classList.toggle('big',!!l)}},{passive:true});
-document.addEventListener('pointerleave',()=>{bm.x=bm.y=-999});
-(function cl(){px+=(tx-px)*.2;py+=(ty-py)*.2;cu.style.left=px+'px';cu.style.top=py+'px';requestAnimationFrame(cl)})();
+// Ring and dot, above the opening overlay (z-index 100).
+(function setupCursor(){
+  const cursor=document.getElementById('cur');
+  if(!cursor)return;
+  const root=document.documentElement;
+  let x=0,y=0,frame=0,active=false;
+  function follow(){
+    const ease=rm?1:0.2;
+    x+=(bm.x-x)*ease;
+    y+=(bm.y-y)*ease;
+    const moving=Math.hypot(bm.x-x,bm.y-y)>0.1;
+    if(!moving){x=bm.x;y=bm.y}
+    cursor.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
+    frame=moving?requestAnimationFrame(follow):0;
+  }
+  function updateLabel(){
+    if(!active)return;
+    const hit=document.elementFromPoint(bm.x,bm.y);
+    const control=hit?.closest('a,button,summary,#dots');
+    const label=!control?'':control.id==='dots'?'CLICK · HOLD':'OPEN';
+    cursor.classList.toggle('over-dark',!!hit?.closest('#ld,.term'));
+    if(cursor.textContent!==label){
+      cursor.textContent=label;
+      cursor.classList.toggle('big',!!label);
+    }
+  }
+  function hide(){
+    root.classList.remove('cursor-active');
+    active=false;
+    cancelAnimationFrame(frame);
+    frame=0;
+    bm.x=bm.y=-999;
+  }
+  function track(e){
+    if(e.pointerType!=='mouse')return hide();
+    bm.x=e.clientX;bm.y=e.clientY;
+    if(!active){x=bm.x;y=bm.y;active=true}
+    if(!frame)follow();
+    updateLabel();
+    root.classList.add('cursor-active');
+  }
+  addEventListener('pointermove',track,{passive:true});
+  addEventListener('pointerover',track,{passive:true});
+  addEventListener('scroll',updateLabel,{passive:true});
+  document.addEventListener('pointerleave',hide);
+  addEventListener('blur',hide);
+  document.addEventListener('visibilitychange',hide);
+})();
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 if(!rm)document.querySelectorAll('#portfolio h2,.proj,.facts div,.steps div,.grid2>div,.tl li,.skills dt,.skills dd').forEach(el=>{el.classList.add('rv0');io.observe(el)});
@@ -114,13 +285,13 @@ let lh=0;addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.c
 addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('a,button,summary');if(t&&t.id==='th')S.th();else if(t)S.click();else S.pop()});
 const sdb=document.getElementById('sd');sdb.onclick=()=>{snd=!snd;sdb.classList.toggle('off',!snd);sdb.setAttribute('aria-pressed',String(snd));if(snd){au();S.click()}};
 // ---- loader ----
-(function(){const ld=document.getElementById('ld');if(!ld)return;document.body.classList.add('ld');
+(function(){const ld=document.getElementById('ld');if(!ld)return;if(location.hash==='#recruiter'){ld.remove();rv.click();return;}document.body.classList.add('ld');
 const nm=document.getElementById('lnm'),pc=document.getElementById('pc'),go=document.getElementById('go'),lf=document.getElementById('lf'),lr=document.getElementById('lr'),lg=document.getElementById('lg');
 lr.src=BOT1;const W='YASMEEN',CH='01#<>/{}%$',L=[...W].map(()=>{const s=document.createElement('span');s.className='u';nm.appendChild(s);return s});
 const logs=['loading datasets','importing models','calibrating sensors','compiling projects','all systems ready'];
 const t0=performance.now(),D=rm?1:3000;let last=0;
 function f(now){const k=Math.min((now-t0)/D,1),n=Math.round(k*100);pc.textContent=n;lf.style.width=n+'%';lr.style.left=n+'%';lg.textContent='> '+logs[Math.min(logs.length-1,Math.floor(k*logs.length))]+(k<1?'...':'');
-if(now-last>55){last=now;L.forEach((s,i)=>{if(k>=(i+1)/(W.length+1)){if(s.className!=='k'){s.className='k';S.key()}s.textContent=W[i]}else s.textContent=CH[Math.floor(Math.random()*CH.length)]})}
+if(ld.classList.contains('out'))return;if(now-last>55){last=now;L.forEach((s,i)=>{if(k>=(i+1)/(W.length+1)){if(s.className!=='k'){s.className='k';S.key()}s.textContent=W[i]}else s.textContent=CH[Math.floor(Math.random()*CH.length)]})}
 if(k<1)requestAnimationFrame(f);else{L.forEach((s,i)=>{s.className='k';s.textContent=W[i]});go.classList.add('show');go.focus({preventScroll:true})}}
 requestAnimationFrame(f);
 function out(){ld.classList.add('out');document.body.classList.remove('ld');setTimeout(()=>ld.remove(),1000)}
@@ -129,12 +300,58 @@ document.getElementById('skip').onclick=()=>{au();out();document.getElementById(
 })();
 // ---- typing terminal ----
 (function(){const pre=document.getElementById('tp');if(!pre)return;
-const T=[['p','yasmeen@thapar:~$ '],['c','whoami\n'],['o','yasmeen · data science & ai/ml student · robotics & ai, thapar institute\n\n'],['p','yasmeen@thapar:~$ '],['c','python skills.py\n'],['k','[data]     '],['o','python · sql · pandas · numpy · eda · statistics\n'],['k','[ml]       '],['o','gradient boosting · random forest · svm · clustering\n'],['k','[vision]   '],['o','tensorflow · cnn · resnet-18 · opencv · hog\n'],['k','[genai]    '],['o','llms · langchain · rag · rag evaluation\n'],['k','[build]    '],['o','fastapi · flask · react · streamlit · git\n'],['k','[robotics] '],['o','ros 2 · slam · lidar · gazebo · rviz\n'],['k','[cad]      '],['o','autocad · solidworks · creo\n\n'],['p','yasmeen@thapar:~$ ']];
-const sp={p:0,c:55,k:0,o:14},caret=document.createElement('span');caret.className='caret';
-function run(){if(rm){pre.textContent=T.map(x=>x[1]).join('');pre.appendChild(caret);return}let i=0,j=0,el=null;
-function step(){if(i>=T.length){pre.appendChild(caret);return}const k=T[i][0],t=T[i][1];if(j===0){el=document.createElement('span');if(k==='p'||k==='k')el.className=k;pre.appendChild(el)}
-if(!sp[k]){el.textContent=t;i++;j=0;pre.appendChild(caret);return setTimeout(step,k==='p'?250:50)}
-const ch=t[j++];el.textContent+=ch;if(ch!==' '&&ch!=='\n')S.key();pre.appendChild(caret);if(j>=t.length){i++;j=0;return setTimeout(step,k==='c'?400:40)}setTimeout(step,sp[k])}step()}
-const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();run()}},{threshold:.4});io2.observe(pre);
+const T=[
+  ['p','yasmeen@thapar:~$ '],['c','whoami\n'],
+  ['o','Yasmeen · Robotics & AI undergraduate · Thapar Institute\n\n'],
+  ['p','yasmeen@thapar:~$ '],['c','python skills.py\n'],
+  ...skillGroups.map(({key,items})=>[
+    ['k','['+key+']'],['o',items.replaceAll(', ', ' · ')+'\n']
+  ]).flat(),
+  ['p','yasmeen@thapar:~$ ']
+];
+// Lay out the final text first so typing never moves the sections below it.
+function terminalLayer(name){
+  const layer=document.createElement('span');
+  layer.className=name;
+  pre.appendChild(layer);
+  let parent=layer;
+  return T.map(([kind,text])=>{
+    if(kind==='k'){
+      parent=document.createElement('span');
+      parent.className='row';
+      layer.appendChild(parent);
+    }else if(kind==='p')parent=layer;
+    const el=document.createElement('span');
+    if(kind==='p'||kind==='k')el.className=kind;
+    parent.appendChild(el);
+    const value=kind==='k'?text.trim():text;
+    if(name==='reserve'||rm)el.textContent=value;
+    return {kind,value,el};
+  });
+}
+if(!rm)terminalLayer('reserve');
+const parts=terminalLayer(rm?'static':'output');
+const caret=document.createElement('span');
+caret.className='caret';
+function run(){
+  let i=0,j=0;
+  function step(){
+    const {kind,value,el}=parts[i];
+    if(kind==='p'||kind==='k')j=value.length;
+    else if(value[j++]?.trim())S.key();
+    el.textContent=value.slice(0,j);
+    el.appendChild(caret);
+    const done=j===value.length;
+    if(done){i++;j=0}
+    if(i<parts.length)setTimeout(step,done?(kind==='p'?250:kind==='c'?400:40):kind==='c'?55:14);
+  }
+  step();
+}
+if(rm)parts[parts.length-1].el.appendChild(caret);
+else {
+  const observer=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();run()}
+  },{threshold:0.1});
+  observer.observe(pre);
+}
 })();
-addEventListener('pointermove',()=>cu.classList.add('on'),{once:true});

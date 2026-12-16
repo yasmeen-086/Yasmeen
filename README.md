@@ -12,5 +12,7 @@ Push this folder to GitHub, import it at vercel.com/new (framework: Next.js, def
 - `app/page.tsx`: renders the page markup and loads the interactions script
 - `app/globals.css`: all styling (light and dark themes)
 - `lib/body.html`: page markup
-- `public/portfolio.js`: project data (the `P` array), dotted name, robots, cursor, theme and Recruiter view
+- `public/portfolio.js`: project data (the `P` array), dotted name, robots, theme and Recruiter view
 - `public/Yasmeen_Resume.pdf`: resume linked from the site
+
+Share the portfolio URL with `#recruiter` appended to open the recruiter view directly.
